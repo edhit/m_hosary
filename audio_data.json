@@ -460,5 +460,130 @@
     "timestamp": "2026-09-02T18:45:35.000Z",
     "user_id": 240400422,
     "username": "quayzy"
+  },
+  {
+    "color": "🔵",
+    "surah": 6,
+    "ayahs": [
+      59,
+      60,
+      61,
+      62
+    ],
+    "file_id": "CQACAgQAAxkDAAJNcGqYdjFyplgSZJt3sEq-gK4mfGj-AAKFIQACfwTAUNjkGiFOwbukPQQ",
+    "timestamp": "2026-09-02T19:17:14.757Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟣",
+    "surah": 6,
+    "ayahs": [
+      63,
+      64,
+      65,
+      66
+    ],
+    "file_id": "CQACAgQAAxkDAAJNcWqYdkX1fTcGZZxsY1-c7UR4S1GBAAKHIQACfwTAUPVBqXL-1TR9PQQ",
+    "timestamp": "2026-09-02T19:17:40.276Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟡",
+    "surah": 6,
+    "ayahs": [
+      68,
+      69,
+      70
+    ],
+    "file_id": "CQACAgQAAxkDAAJNcmqYdmiS25RDFseT2Vv4rQ80PPUDAAKIIQACfwTAUOWbh-msqzyuPQQ",
+    "timestamp": "2026-09-02T19:18:05.752Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟣",
+    "surah": 6,
+    "ayahs": [
+      71,
+      72,
+      73
+    ],
+    "file_id": "CQACAgQAAxkDAAJRWmr2-JD2mVq8eRfkLx2sgHHmw7mNAAI5IAACwbC4U4Ft1HQAAWOOMj0E",
+    "timestamp": "2026-11-13T11:48:00.630Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟡",
+    "surah": 6,
+    "ayahs": [
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "file_id": "CQACAgQAAxkDAAJRXGr2-RBS_0s3orEKUbPljqGz8sW4AAI6IAACwbC4U3_U3y7vD0mUPQQ",
+    "timestamp": "2026-11-13T11:48:41.386Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟣",
+    "surah": 6,
+    "ayahs": [
+      80,
+      81,
+      82,
+      83
+    ],
+    "file_id": "CQACAgQAAxkDAAJRXWr2-S2H_ZYWAkvWMkO6Js-hmwyEAAI9IAACwbC4Uxoopa3KOCQ9PQQ",
+    "timestamp": "2026-11-13T11:49:26.648Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟡",
+    "surah": 6,
+    "ayahs": [
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "file_id": "CQACAgQAAxkDAAJRXmr2-VzIb02_Xs0o8EURftmMFIbuAAI_IAACwbC4U0nVJRTYpHOpPQQ",
+    "timestamp": "2026-11-13T11:49:56.140Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟣",
+    "surah": 6,
+    "ayahs": [
+      91,
+      92
+    ],
+    "file_id": "CQACAgQAAxkDAAJRX2r2-XpOIWhiog6fYw-y3OF_UCe_AAJAIAACwbC4U4eSd0sw08TGPQQ",
+    "timestamp": "2026-11-13T11:50:31.981Z",
+    "user_id": 240400422,
+    "username": "quayzy"
+  },
+  {
+    "color": "🟠",
+    "surah": 6,
+    "ayahs": [
+      93,
+      94
+    ],
+    "file_id": "CQACAgQAAxkDAAJRYGr2-Zl0Xu-ocv9iXeTe2Hul0VxfAAJCIAACwbC4U-VRbIMnbYy2PQQ",
+    "timestamp": "2026-11-13T11:50:54.730Z",
+    "user_id": 240400422,
+    "username": "quayzy"
   }
 ]

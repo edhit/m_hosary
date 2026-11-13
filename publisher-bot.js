@@ -191,7 +191,7 @@ function shareLink(surah, ayah) {
 function buildCaption(color, surah, rawText) {
   const info = surahs[surah - 1] || {};
   return (
-    `${color} Сура ${surah} «${info.name_en} (${info.name_ru}), аят ${rawText}» - ${ARTIST}\n\n` +
+    `${color} Сура ${surah} «${info.name_en} (${info.name_ru}), аят ${rawText}» - ${ARTIST_RU}\n\n` +
     `#коран ${toHashtag(info.name_en || "")}`
   );
 }
