@@ -135,3 +135,5 @@ cache
 # *.db
 # *.db-shm
 # *.db-wal
+# Telegram Serverless CLI credentials and local state
+.tgcloud/
