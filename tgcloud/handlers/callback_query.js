@@ -1,5 +1,5 @@
 import { api } from 'sdk';
-import { ayahId, button, getPreferences, keyboard, reply, savePreferences, showAyah } from '../lib/quran.js';
+import { ayahId, getPreferences, reply, savePreferences, showAyah, showSurahs } from '../lib/quran.js';
 import { surahs } from '../lib/surahs.js';
 
 export default async function (query) {
@@ -10,20 +10,8 @@ export default async function (query) {
   const messageId = message.message_id;
   const user = query.from.id;
   const list = /^s:(\d{1,2})$/.exec(query.data);
-  if (list) {
-    const page = Number(list[1]);
-    const start = page * 10;
-    if (start >= surahs.length) return;
-    const rows = surahs.slice(start, start + 10).map((surah, i) =>
-      [button(`${start + i + 1}. ${surah.name}`, `c:${start + i + 1}`)]);
-    const navigation = [];
-    if (page > 0) navigation.push(button('←', `s:${page - 1}`));
-    if (start + 10 < surahs.length) navigation.push(button('→', `s:${page + 1}`));
-    return api.editMessageText({
-      chat_id: chat, message_id: messageId, text: `Выберите суру · ${page + 1}/${Math.ceil(surahs.length / 10)}`,
-      reply_markup: keyboard(...rows, navigation),
-    });
-  }
+  if (list) return showSurahs(chat, Number(list[1]), messageId);
+
   const selected = /^c:(\d{1,3})$/.exec(query.data);
   if (selected) {
     const surah = Number(selected[1]);

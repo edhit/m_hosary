@@ -28,6 +28,20 @@ export function reply(chat, text, markup) {
   return api.sendMessage({ chat_id: chat, text, reply_markup: markup });
 }
 
+export function showSurahs(chat, page = 0, messageId) {
+  const pageSize = 10;
+  const start = page * pageSize;
+  if (start >= surahs.length) return;
+  const rows = surahs.slice(start, start + pageSize).map((surah, i) =>
+    [button(`${start + i + 1}. ${surah.name}`, `c:${start + i + 1}`)]);
+  const navigation = [];
+  if (page > 0) navigation.push(button('←', `s:${page - 1}`));
+  if (start + pageSize < surahs.length) navigation.push(button('→', `s:${page + 1}`));
+  const text = `Выберите суру · ${page + 1}/${Math.ceil(surahs.length / pageSize)}`;
+  const markup = keyboard(...rows, navigation);
+  return showText(chat, messageId, text, markup);
+}
+
 function splitText(value, limit) {
   const pages = [];
   let rest = value.trim();
@@ -66,10 +80,20 @@ export async function showAyah({ chat, user, surah, ayah, view = 'v', page = 0, 
   const title = `${surahs[surah - 1].name} · ${surah}:${ayah}`;
   if (view === 'a') return sendAudio(chat, id, row?.audio, title);
 
+  if (view === 'p') {
+    if (!row?.photo) return reply(chat, 'Фото недоступно.');
+    try {
+      return await api.sendPhoto({ chat_id: chat, photo: row.photo, caption: title });
+    } catch (error) {
+      if (error.code !== 400) throw error;
+      return reply(chat, 'Фото недоступно для этого бота.');
+    }
+  }
+
   const preference = await getPreferences(user);
   const translator = preference?.translator === 'kuliev' ? 'kuliev' : 'abuAdel';
   const content = view === 't' ? row?.tafsir : row?.[translator];
-  const pages = splitText(content || (view === 't' ? 'Тафсир недоступен.' : 'Перевод недоступен.'), 3500);
+  const pages = splitText(content?.trim() || (view === 't' ? 'Тафсир недоступен.' : 'Перевод недоступен.'), 3500);
   page = Math.min(Math.max(0, page), pages.length - 1);
   const navigation = [];
   if (ayah > 1) navigation.push(button('← Аят', `${view}:${surah}:${ayah - 1}:0`));
@@ -84,18 +108,13 @@ export async function showAyah({ chat, user, surah, ayah, view = 'v', page = 0, 
     button(translator === 'kuliev' ? 'Перевод Абу Аделя' : 'Перевод Кулиева', `l:${surah}:${ayah}:0`),
   ];
   if (row?.photo) options.push(button('Фото', `p:${surah}:${ayah}:0`));
-  if (view === 'p') {
-    if (!row?.photo) return reply(chat, 'Фото недоступно.');
-    try {
-      return await api.sendPhoto({ chat_id: chat, photo: row.photo, caption: title });
-    } catch (error) {
-      if (error.code !== 400) throw error;
-      return reply(chat, 'Фото недоступно для этого бота.');
-    }
-  }
   const markup = keyboard(...[navigation, pagination, actions, options].filter(items => items.length));
   const heading = pages.length > 1 ? `${title} · ${page + 1}/${pages.length}` : title;
   const text = `${heading}\n\n${pages[page]}`;
+  return showText(chat, messageId, text, markup);
+}
+
+async function showText(chat, messageId, text, markup) {
   if (!messageId) return reply(chat, text, markup);
   try {
     return await api.editMessageText({

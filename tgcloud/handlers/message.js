@@ -1,4 +1,4 @@
-import { ayahId, button, getPreferences, keyboard, reply, savePreferences, showAyah } from '../lib/quran.js';
+import { ayahId, button, getPreferences, keyboard, reply, savePreferences, showAyah, showSurahs } from '../lib/quran.js';
 import { surahs } from '../lib/surahs.js';
 
 const help = '/surah <номер> — выбрать суру\n/surah_info <номер> — узнать число аятов\nПосле выбора отправьте номер аята.';
@@ -20,7 +20,7 @@ export default async function (message) {
     return reply(chatId, help, keyboard([button('Выбрать суру', 's:0')]));
   }
   if (command === '/surah' || command === '📖 Выбрать суру') {
-    return reply(chatId, 'Выберите суру.', keyboard([button('Список сур', 's:0')]));
+    return showSurahs(chatId);
   }
   const select = /^\/surah(?:_|\s+)(\d+)$/.exec(command);
   const info = /^\/surah_info(?:\s+(\d+))?$/.exec(command);
